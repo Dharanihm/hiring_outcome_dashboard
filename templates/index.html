@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiring Outcome Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="brand-text">HiringDash</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Hiring Metrics</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=7C3AED&color=fff&size=40" alt="Profile" class="avatar">
+                    <div>
+                        <div class="user-name">John Doe</div>
+                        <div class="user-role">HR Director</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="profile-icon">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=7C3AED&color=fff&size=32" alt="Profile">
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Total Candidates</h3>
+                            <p class="kpi-value">{{ total_candidates }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #00b09b, #96c93d);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Hired</h3>
+                            <p class="kpi-value">{{ hired }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Rejected</h3>
+                            <p class="kpi-value">{{ rejected }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Offer Accepted</h3>
+                            <p class="kpi-value">{{ offer_accepted }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-handshake-slash"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Offer Declined</h3>
+                            <p class="kpi-value">{{ offer_declined }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Hiring Success Rate</h3>
+                            <p class="kpi-value">{{ hiring_success_rate }}%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Offer Acceptance Rate</h3>
+                            <p class="kpi-value">{{ offer_acceptance_rate }}%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Avg Time to Hire</h3>
+                            <p class="kpi-value">{{ avg_time_to_hire }} days</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Hiring Outcome Distribution</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="outcomeChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Department-wise Hiring</h3>
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="deptChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Monthly Hiring Trend</h3>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Offer Status</h3>
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="offerChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department Success Rate -->
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3>Department Success Rate</h3>
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="deptSuccessChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3>Hiring Success Progress</h3>
+                        <i class="fas fa-progress"></i>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Hiring Success Rate</span>
+                            <span class="progress-value">{{ hiring_success_rate }}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ hiring_success_rate }}%; background: linear-gradient(90deg, #00b09b, #96c93d);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity Table -->
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3>Recent Hiring Activity</h3>
+                        <div class="table-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchInput" placeholder="Search candidates...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="activity-table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Month</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                {% for activity in recent_activity %}
+                                <tr>
+                                    <td><strong>{{ activity.Candidate }}</strong></td>
+                                    <td>{{ activity.Department }}</td>
+                                    <td>
+                                        <span class="status-badge status-{{ activity.Status.lower().replace(' ', '-') }}">
+                                            {{ activity.Status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ activity.Month }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Pass chart data from Flask to JavaScript -->
+    <script>
+        window.chartData = {{ chart_data|tojson|safe }};
+        console.log('Chart Data:', window.chartData); // Debug log
+    </script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html> 
